@@ -1,0 +1,21 @@
+class Theatre:
+    def __init__(self, name):
+        self.name = name
+        self._seats = ["A1", "A2", "A3", "A4", "A5"]  
+    def show_seats(self):
+        print("Available Seats:", self._seats)
+class SeatManagement(Theatre):
+    def show_seats(self):
+        print(f"\n{self.name} Theatre")
+        print("Available Seats:", self._seats)
+    def book_seat(self):
+        seat = input("Select Seat: ")
+        if seat in self._seats:
+            self._seats.remove(seat)
+            print("Seat Booked Successfully!")
+        else:
+            print("Seat Not Available")
+t = SeatManagement("PVR")
+t.show_seats()
+t.book_seat()
+t.show_seats()
